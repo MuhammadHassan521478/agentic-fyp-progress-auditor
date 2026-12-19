@@ -1,0 +1,300 @@
+/* ===== Dashboard pages (student, supervisor, audit) ===== */
+.stApp {background: #eef2f7;}
+
+/* =================== LEFT MENU (SIDEBAR) =================== */
+[data-testid="stSidebar"] {
+    background: #0f172a;
+    min-width: 290px !important;
+    max-width: 290px !important;
+}
+[data-testid="stSidebarHeader"], [data-testid="stSidebarCollapseButton"] {display: none;}
+[data-testid="stSidebarUserContent"] {padding: 26px 18px;}
+.brand {display: flex; align-items: center; gap: 14px; margin: 0 0 34px 10px;}
+.brand-logo {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: #2563eb; color: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 700;
+}
+.brand-name {color: #ffffff; font-size: 20px; font-weight: 700; line-height: 1.2;}
+.brand-sub {color: #94a3b8; font-size: 12px;}
+/* Menu buttons: all look the same, the selected one is blue */
+.st-key-sidebar_nav button {
+    width: 100%;
+    height: 52px;
+    justify-content: flex-start;
+    text-align: left;
+    border: none !important;
+    border-radius: 10px !important;
+    padding-left: 18px;
+}
+.st-key-sidebar_nav button p {font-size: 17px; font-weight: 700;}
+.st-key-sidebar_nav button[kind="secondary"],
+.st-key-sidebar_nav [data-testid="stBaseButton-secondary"] {
+    background: transparent !important;
+    color: #cbd5e1 !important;
+}
+.st-key-sidebar_nav button[kind="secondary"]:hover {background: #1e293b !important;}
+.st-key-sidebar_nav button[kind="primary"],
+.st-key-sidebar_nav [data-testid="stBaseButton-primary"] {
+    background: #2563eb !important;
+    color: #ffffff !important;
+}
+/* The small round dot before each menu name */
+.st-key-sidebar_nav button p::before {
+    content: "";
+    display: inline-block;
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    background: #64748b;
+    margin-right: 20px;
+    vertical-align: middle;
+}
+.st-key-sidebar_nav button[kind="primary"] p::before,
+.st-key-sidebar_nav [data-testid="stBaseButton-primary"] p::before {background: #ffffff;}
+/* Log out button stays at the bottom of the screen */
+.st-key-logout {position: fixed; bottom: 22px; left: 18px; width: 254px;}
+.st-key-logout button {
+    background: transparent !important;
+    border: none !important;
+    color: #cbd5e1 !important;
+    justify-content: flex-start;
+    padding-left: 52px;
+}
+
+/* =================== TOP BAR =================== */
+.topbar {
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    height: 86px;
+    padding: 0 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.page-title {color: #0f172a; font-size: 28px; font-weight: 700;}
+.user-pill {
+    background: #f1f5f9;
+    border-radius: 999px;
+    padding: 8px 18px 8px 10px;
+    display: flex; align-items: center; gap: 10px;
+    color: #1e293b; font-weight: 600; font-size: 15px;
+}
+.avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #7c3aed; color: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700;
+}
+/* Space around all the content below the top bar */
+.st-key-body {padding: 26px 36px 50px 36px;}
+
+/* =================== SMALL STAT CARDS =================== */
+.stat-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 8px solid #2563eb;
+    border-radius: 14px;
+    padding: 20px 22px;
+    height: 100px;
+}
+.stat-label {color: #475569; font-size: 15px;}
+.stat-value {color: #0f172a; font-size: 38px; font-weight: 700; line-height: 1.15;}
+.stat-extra {position: absolute; right: 22px; bottom: 18px; color: #64748b; font-size: 13px;}
+
+/* =================== BIG CARDS =================== */
+.card, .st-key-report_card, .st-key-notes_card, .st-key-upload_card, .st-key-connect_card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 24px;
+}
+.card.tasks, .st-key-report_card {min-height: 215px;}
+.card.notice, .st-key-notes_card {min-height: 240px;}
+.card.tall {min-height: 475px;}
+.card.medium {min-height: 305px;}
+.card-title {color: #0f172a; font-size: 19px; font-weight: 700; margin-bottom: 16px;}
+.badge {
+    display: inline-block;
+    color: #ffffff; font-size: 14px; font-weight: 700;
+    padding: 5px 14px; border-radius: 999px;
+}
+.badge.done {background: #16a34a;}
+.badge.progress {background: #2563eb;}
+.badge.upcoming {background: #64748b;}
+.empty-note {color: #475569; font-size: 16px;}
+
+/* =================== STUDENT DASHBOARD =================== */
+/* ---- Milestones ---- */
+.ms-row {display: flex; align-items: center; gap: 14px; padding: 11px 0; border-bottom: 1px solid #e2e8f0;}
+.ms-icon {
+    width: 24px; height: 24px; border-radius: 50%;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: #ffffff; font-size: 14px; font-weight: 700;
+}
+.ms-icon.done {background: #16a34a;}
+.ms-icon.progress {background: #2563eb;}
+.ms-icon.upcoming {background: #64748b;}
+.ms-text {flex: 1;}
+.ms-title {color: #0f172a; font-size: 17px; font-weight: 600;}
+.ms-due {color: #64748b; font-size: 13px;}
+/* ---- Supervisor feedback ---- */
+.feedback-box {
+    background: #f1f5f9;
+    border-radius: 12px;
+    padding: 18px 20px;
+    min-height: 130px;
+    display: flex; flex-direction: column; justify-content: space-between;
+}
+.feedback-text {color: #1e293b; font-size: 15px; line-height: 1.5;}
+.feedback-meta {color: #64748b; font-size: 13px; margin-top: 22px;}
+/* ---- Repository ---- */
+.repo-name {color: #2563eb !important; font-size: 17px; font-weight: 700; text-decoration: none;}
+.repo-status {color: #16a34a; font-size: 13px; margin: 2px 0 10px 0;}
+.commit-line {display: flex; align-items: baseline; gap: 10px;}
+.commit-number {color: #0f172a; font-size: 38px; font-weight: 700;}
+.commit-label {color: #334155; font-size: 15px;}
+.repo-bars {display: flex; align-items: flex-end; gap: 9px; height: 96px; margin: 12px 0 8px 0;}
+.repo-bar {width: 22px; border-radius: 4px;}
+.last-commit {color: #334155; font-size: 13px;}
+/* ---- Pending tasks ---- */
+.task {display: flex; align-items: center; gap: 14px; color: #1e293b; font-size: 16px; padding: 7px 0;}
+.task-box {width: 22px; height: 22px; border: 3px solid #64748b; border-radius: 6px;}
+/* ---- Submit progress report (file upload area) ---- */
+[data-testid="stFileUploaderDropzone"] {
+    border: 2px dashed #2563eb;
+    border-radius: 14px;
+    background: #ffffff;
+}
+[data-testid="stFileUploaderDropzone"] button {
+    background: #2563eb; color: #ffffff; border: none; border-radius: 999px;
+}
+
+/* =================== SUPERVISOR DASHBOARD =================== */
+/* ---- Student groups table ---- */
+.t-head, .t-row {
+    display: grid;
+    grid-template-columns: 2.3fr 1.6fr 1.6fr 1.25fr 1fr;
+    column-gap: 12px;
+    align-items: center;
+}
+.t-head {color: #64748b; font-size: 14px; font-weight: 600; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0;}
+.t-row {color: #1e293b; font-size: 15px; padding: 17px 0; border-bottom: 1px solid #e2e8f0;}
+.t-name {font-weight: 700;}
+.p-wrap {display: flex; align-items: center; gap: 10px;}
+.p-track {width: 100px; height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden;}
+.p-fill {height: 100%; border-radius: 999px;}
+.p-percent {color: #64748b; font-size: 13px;}
+/* ---- Needs your attention ---- */
+.warn-box {
+    background: #f1f5f9;
+    border-left: 6px solid #ea580c;
+    border-radius: 8px;
+    padding: 14px 16px;
+    min-height: 104px;
+    margin-bottom: 16px;
+}
+.warn-title {font-size: 16px; font-weight: 700; margin-bottom: 4px;}
+.warn-text {color: #1e293b; font-size: 14.5px; line-height: 1.45;}
+/* ---- Commits per week chart ---- */
+.week-chart {display: flex; align-items: flex-end; justify-content: space-around; height: 235px; padding-top: 6px;}
+.week-col {display: flex; flex-direction: column; align-items: center; justify-content: flex-end;}
+.week-val {color: #0f172a; font-size: 13px; font-weight: 700; margin-bottom: 6px;}
+.week-bar {width: 44px; border-radius: 6px 6px 0 0;}
+.week-label {color: #475569; font-size: 14px; margin-top: 10px;}
+/* ---- Audit results (all groups) ---- */
+.audit-tiles {display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;}
+.audit-tile {
+    color: #ffffff; font-size: 14px; font-weight: 700;
+    text-align: center;
+    border-radius: 14px;
+    padding: 18px 8px;
+    min-height: 98px;
+}
+.audit-tile-num {font-size: 38px; font-weight: 700; line-height: 1.15;}
+.split-bar {display: flex; height: 24px; margin: 34px 0 18px 0;}
+.audit-note {color: #475569; font-size: 14px; font-style: italic;}
+
+/* =================== AUDIT RESULTS PAGE =================== */
+/* The line that says which group and report we are looking at */
+.audit-subtitle {color: #0f172a; font-size: 19px; font-weight: 700; margin-top: -12px; margin-bottom: 4px;}
+/* ---- Claims vs evidence table ---- */
+.c-head, .c-row {
+    display: grid;
+    grid-template-columns: 1.9fr 1fr 3fr;
+    column-gap: 14px;
+    align-items: center;
+}
+.c-head {color: #64748b; font-size: 14px; font-weight: 700; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0;}
+.c-row {padding: 26px 0; border-bottom: 1px solid #e2e8f0;}
+.c-claim {color: #0f172a; font-size: 16px; font-weight: 700;}
+.c-evidence {color: #1e293b; font-size: 15px;}
+/* ---- Supervisor notes (comment box and buttons) ---- */
+.st-key-note_text [data-baseweb="textarea"],
+.st-key-note_text [data-baseweb="base-input"] {
+    background: #f1f5f9 !important;
+    border: none !important;
+    border-radius: 12px !important;
+}
+.st-key-note_text textarea {background: #f1f5f9 !important; font-size: 16px; padding: 18px 20px 60px 20px;}
+/* The two buttons sit on top of the bottom right corner of the comment box */
+.st-key-note_buttons {margin-top: -64px; padding-right: 12px; position: relative; z-index: 5;}
+.st-key-save_note button, .st-key-send_note button {height: 44px; border-radius: 999px !important; font-weight: 700;}
+.st-key-save_note button {background: #ffffff !important; color: #2563eb !important; border: 2px solid #2563eb !important;}
+.st-key-send_note button {background: #2563eb !important; color: #ffffff !important; border: none !important;}
+/* ---- Please note ---- */
+.note-text {color: #1e293b; font-size: 15.5px; line-height: 1.6;}
+.judge-pill {
+    display: inline-block;
+    background: #7c3aed; color: #ffffff;
+    font-size: 15px; font-weight: 700;
+    padding: 10px 22px; border-radius: 999px;
+    margin-top: 32px;
+}
+
+/* =================== STUDENT REPORTS AND REPOSITORY PAGES =================== */
+.card.h345, .st-key-connect_card {min-height: 345px;}
+.card.h440, .st-key-upload_card {min-height: 440px;}
+/* ---- Input boxes inside the page ---- */
+.st-key-body .stTextInput label p, .st-key-body .stTextArea label p, .st-key-body .stFileUploader label p {
+    color: #1e293b; font-weight: 600; font-size: 15px;
+}
+.st-key-body .stTextInput div[data-baseweb="input"], .st-key-body .stTextArea div[data-baseweb="textarea"] {
+    border: 2px solid #cbd5e1; border-radius: 8px; background: #ffffff;
+}
+.st-key-body .stTextInput div[data-baseweb="input"]:focus-within,
+.st-key-body .stTextArea div[data-baseweb="textarea"]:focus-within {border-color: #2563eb;}
+/* ---- Blue pill buttons (Submit report, Connect repository) ---- */
+[class*="st-key-pri_"] button {
+    background: #2563eb !important; color: #ffffff !important;
+    border: none !important; border-radius: 999px !important;
+    height: 46px; padding: 0 30px; font-weight: 700;
+}
+[class*="st-key-pri_"] button:hover {background: #1d4ed8 !important;}
+/* ---- Report history table ---- */
+.h-head, .h-row {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 2fr 2fr;
+    column-gap: 12px;
+    align-items: center;
+}
+.h-head {color: #64748b; font-size: 14px; font-weight: 700; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0;}
+.h-row {color: #1e293b; font-size: 15px; padding: 18px 0; border-bottom: 1px solid #e2e8f0;}
+.h-title {font-weight: 700; color: #0f172a;}
+.h-sub {color: #64748b; font-size: 13px; margin-top: 4px;}
+/* ---- Advice list ---- */
+.tip-row {display: flex; align-items: flex-start; gap: 12px; color: #1e293b; font-size: 15.5px; line-height: 1.5; padding: 9px 0;}
+.tip-dot {width: 10px; height: 10px; border-radius: 50%; background: #2563eb; margin-top: 7px; flex-shrink: 0;}
+.tip-note {background: #f1f5f9; border-radius: 10px; padding: 14px 16px; margin-top: 18px; color: #475569; font-size: 14px; line-height: 1.5;}
+/* ---- Recent commits table ---- */
+.cm-head, .cm-row {display: grid; grid-template-columns: 3fr 1.3fr 1.3fr; column-gap: 12px; align-items: center;}
+.cm-head {color: #64748b; font-size: 14px; font-weight: 700; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0;}
+.cm-row {color: #1e293b; font-size: 15px; padding: 14px 0; border-bottom: 1px solid #e2e8f0;}
+.cm-msg {font-weight: 600; color: #0f172a;}
+/* ---- Files the AI found ---- */
+.file-row {display: flex; align-items: center; gap: 14px; padding: 9px 0; border-bottom: 1px solid #e2e8f0;}
+.file-name {color: #0f172a; font-size: 15.5px; font-weight: 700;}
+.file-note {color: #64748b; font-size: 13px;}
+.small-note {color: #64748b; font-size: 13px; font-style: italic; margin-top: 14px;}

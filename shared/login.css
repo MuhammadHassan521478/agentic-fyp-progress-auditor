@@ -1,0 +1,160 @@
+/* ===== Login, create account and forgot password pages ===== */
+/* These pages have no left menu */
+[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"] {display: none !important;}
+[data-testid="stHorizontalBlock"] {gap: 0 !important;}
+[data-testid="stColumn"], [data-testid="column"] {padding: 0 !important;}
+
+/* ---- Left panel (stays fixed while the right side scrolls) ---- */
+.left-panel {
+    background: #0f172a;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 50vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px;
+    box-sizing: border-box;
+}
+/* The thin strip of five colors at the very top */
+.color-strip {position: absolute; top: 0; left: 0; right: 0; height: 12px; display: flex;}
+.color-strip div {flex: 1;}
+/* White circle that holds the logo */
+.logo-circle {
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    margin-bottom: 36px;
+}
+.logo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.15);
+}
+.logo-hint {color: #94a3b8; font-size: 15px;}
+.left-panel .app-title {color: #ffffff !important; font-size: 38px; font-weight: 700; margin: 0 0 18px 0;}
+.app-tagline {color: #cbd5e1; font-size: 20px; line-height: 1.6; margin: 0 0 40px 0;}
+/* The three small colored tags */
+.tag-row {display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;}
+.tag {color: #ffffff; font-size: 15px; font-weight: 600; padding: 8px 18px; border-radius: 999px;}
+.left-footer {position: absolute; bottom: 56px; color: #94a3b8; font-size: 14px;}
+
+/* ---- Right panel ---- */
+.st-key-right_panel {padding: 16vh 12% 40px 14%;}
+.st-key-right_panel_form {padding: 7vh 12% 60px 14%;}
+.welcome-title {color: #1e293b; font-size: 40px; font-weight: 700; margin: 0 0 6px 0;}
+.welcome-sub {color: #475569; font-size: 18px; margin: 0 0 20px 0;}
+
+/* Grey rounded box behind the Student / Supervisor buttons */
+.st-key-role_toggle {background: #f1f5f9; border-radius: 999px; padding: 6px; margin-bottom: 4px;}
+.st-key-role_toggle [data-testid="stHorizontalBlock"] {gap: 0 !important;}
+.st-key-role_toggle button {
+    border-radius: 999px !important;
+    border: none !important;
+    height: 44px;
+    width: 100%;
+    font-weight: 600;
+    font-size: 17px;
+}
+/* The selected role button is blue */
+.st-key-role_toggle button[kind="primary"],
+.st-key-role_toggle [data-testid="stBaseButton-primary"] {
+    background: #2563eb !important;
+    color: #ffffff !important;
+}
+/* The not-selected role button blends into the grey box */
+.st-key-role_toggle button[kind="secondary"],
+.st-key-role_toggle [data-testid="stBaseButton-secondary"] {
+    background: transparent !important;
+    color: #475569 !important;
+}
+
+/* Input labels and boxes */
+.stTextInput label p {color: #1e293b; font-weight: 600; font-size: 17px;}
+.stTextInput div[data-baseweb="input"] {
+    border: 2px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    height: 58px;
+}
+.stTextInput div[data-baseweb="input"]:focus-within {border-color: #2563eb !important;}
+.stTextInput input {font-size: 18px; padding-left: 18px; background: #ffffff;}
+
+/* Big blue action buttons (Log in, Create account, Send reset code, Reset password) */
+[class*="st-key-action_"] {margin-top: 28px;}
+[class*="st-key-action_"] button {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    height: 66px;
+    font-size: 20px !important;
+    font-weight: 600;
+}
+[class*="st-key-action_"] button:hover {background: #1d4ed8 !important;}
+
+/* Buttons that look like blue text links (Forgot password?, Create an account, Back to login) */
+[class*="st-key-link_"] {display: flex; justify-content: center; margin-top: 10px;}
+[class*="st-key-link_"] button {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #2563eb !important;
+    font-size: 17px;
+    padding: 0;
+    min-height: 0;
+    height: auto;
+}
+[class*="st-key-link_"] button:hover {text-decoration: underline; background: transparent !important;}
+
+/* Green box shown after an account is created or a password is changed */
+.success-card {
+    background: #ecfdf5;
+    border: 1px solid #86efac;
+    border-radius: 14px;
+    padding: 22px 24px;
+    color: #14532d;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 18px 0 10px 0;
+}
+.success-title {font-size: 22px; font-weight: 700; margin-bottom: 6px;}
+.success-note {color: #166534; font-size: 14px; font-style: italic; margin-top: 12px;}
+
+/* Blue box with helpful information */
+.info-box {
+    background: #eff6ff;
+    border-left: 6px solid #2563eb;
+    border-radius: 8px;
+    padding: 14px 16px;
+    color: #1e293b;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+/* Small box that shows the demo accounts on the login page */
+.demo-hint {
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 22px;
+    color: #475569;
+    font-size: 13.5px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* On small screens the panels stack, so the left one is no longer fixed */
+@media (max-width: 768px) {
+    .left-panel {position: relative; width: auto; height: auto; padding: 60px 20px 90px;}
+    .st-key-right_panel, .st-key-right_panel_form {padding: 40px 24px;}
+    .left-panel .app-title {font-size: 28px;}
+}

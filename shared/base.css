@@ -1,0 +1,14 @@
+/* ===== Styles used by every page ===== */
+/* Hide Streamlit's own menu, header and footer */
+#MainMenu, header, footer, [data-testid="stToolbar"] {visibility: hidden; height: 0;}
+html, body, [class*="css"] {font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;}
+/* Remove the default page padding so the panels touch the edges */
+.block-container, [data-testid="stMainBlockContainer"] {
+    padding: 0 !important;
+    max-width: 100% !important;
+}
+/* Small note in the bottom right corner */
+.sample-note {
+    position: fixed; right: 36px; bottom: 12px;
+    font-size: 12px; font-style: italic; color: #64748b;
+}
